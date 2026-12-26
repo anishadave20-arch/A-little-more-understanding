@@ -1,0 +1,219 @@
+index.html<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little More Understanding</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5eee3;
+  color: #352a27;
+  font-family: Georgia, serif;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px 20px;
+  border-bottom: 2px solid #49352e;
+  margin: 20px;
+}
+
+.small {
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 65px);
+  margin: 18px 0;
+  font-weight: normal;
+}
+
+.date {
+  font-style: italic;
+  color: #82665a;
+}
+
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 25px;
+}
+
+h2 {
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.article {
+  border-top: 1px solid #b9a696;
+  border-bottom: 1px solid #b9a696;
+  padding: 25px 0;
+  margin: 25px 0;
+}
+
+.highlight {
+  text-align: center;
+  font-size: 25px;
+  font-style: italic;
+  padding: 35px 10px;
+  color: #8d4547;
+}
+
+button {
+  display: block;
+  margin: 25px auto;
+  padding: 15px 25px;
+  background: #773e43;
+  color: white;
+  border: none;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#surprise {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  background: #eadbd0;
+  line-height: 1.9;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  font-style: italic;
+  color: #82665a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="small">A Special Edition · Just for You</div>
+  <h1>A Little More Understanding</h1>
+  <div class="date">An open letter to Aditya</div>
+</header>
+
+<main>
+
+  <div class="small">The Main Story</div>
+
+  <h2>Sometimes love needs more patience, more listening, and a little more understanding.</h2>
+
+  <p>
+    Dear Adi,
+  </p>
+
+  <p>
+    I have been thinking about us, about our conversations,
+    our arguments, and all the little moments that should
+    have been filled with happiness instead.
+  </p>
+
+  <div class="article">
+    <div class="small">Today's Editorial</div>
+    <h2>I'm sorry for the times I made things harder.</h2>
+
+    <p>
+      I know you have asked me many times to be patient,
+      especially when something doesn't happen exactly
+      when I expect it to.
+    </p>
+
+    <p>
+      Even when you were just ten minutes late, I sometimes
+      allowed my frustration and overthinking to turn into
+      an argument.
+    </p>
+
+    <p>
+      I'm sorry for making you feel that you constantly
+      have to prove that you love me.
+    </p>
+
+    <p>
+      My feelings are real, but I understand that they
+      should never become an excuse to hurt you.
+    </p>
+  </div>
+
+  <div class="highlight">
+    "I don't want to keep promising that I'll change.
+    I want to start showing you."
+  </div>
+
+  <div class="article">
+    <div class="small">A Promise in Progress</div>
+    <h2>What I want to do differently</h2>
+
+    <p>01 — Learn to pause before reacting.</p>
+    <p>02 — Communicate instead of starting arguments.</p>
+    <p>03 — Stop treating my overthinking as proof.</p>
+    <p>04 — Respect your time and your feelings.</p>
+    <p>05 — Work on myself consistently.</p>
+  </div>
+
+  <div class="article">
+    <div class="small">A Private Message</div>
+    <h2>Dear Adi, one more thing...</h2>
+
+    <p>
+      I know a website cannot undo the past.
+      And a beautiful letter cannot replace changed behaviour.
+    </p>
+
+    <p>
+      I don't expect you to forget everything overnight.
+      I just want you to know that I recognise the pattern
+      and genuinely want to work on it.
+    </p>
+
+    <p>
+      Thank you for the patience you have shown me.
+    </p>
+
+    <p>With love,<br>Yours</p>
+  </div>
+
+  <button onclick="showSurprise()">
+    Open one last little surprise ♡
+  </button>
+
+  <div id="surprise">
+    <h2>For Adi ♡</h2>
+    I hope our next chapter has more understanding,
+    calmer conversations, laughter and kindness.
+    <br><br>
+    One day at a time. One better choice at a time.
+  </div>
+
+</main>
+
+<footer>
+  A little more understanding. A little more every day.
+  <br><br>
+  Made with love ♡
+</footer>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+</script>
+
+</body>
+</html>
