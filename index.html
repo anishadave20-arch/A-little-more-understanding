@@ -1,95 +1,460 @@
-event.target.result;
-  showPhotos();
-};
-
-function showPhotos() {
-  if (!db) return;
-
-  const list = document.getElementById('photoList');
-  list.innerHTML = '';
-
-  const transaction = db.transaction('photos','readonly');
-
-  transaction.objectStore('photos').getAll().onsuccess = event => {
-    event.target.result.forEach(photo => {
-      const card = document.createElement('div');
-      card.className = 'photo-card';
-
-      const img = document.createElement('img');
-      img.src = URL.createObjectURL(photo.image);
-
-      const caption = document.createElement('input');
-      caption.placeholder = 'Write a little caption...';
-      caption.value = photo.caption || '';
-
-      caption.addEventListener('change', () => {
-        photo.caption = caption.value;
-        db.transaction('photos','readwrite')
-          .objectStore('photos').put(photo);
-      });
-
-      const remove = document.createElement('button');
-      remove.className = 'remove';
-      remove.textContent = 'REMOVE PHOTO';
-
-      remove.onclick = () => {
-        if (confirm('Remove this photograph?')) {
-          const tx = db.transaction('photos','readwrite');
-          tx.objectStore('photos').delete(photo.id);
-          tx.oncomplete = showPhotos;
-        }
-      };
-
-      card.append(img,caption,remove);
-      list.appendChild(card);
-    });
-  };
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little More Understanding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine:#481d2c;
+  --gold:#b08a55;
+  --cream:#f8f2e9;
+  --ink:#33252a;
 }
-
-document.getElementById('photoInput').addEventListener('change', event => {
-  if (!db) return;
-
-  const tx = db.transaction('photos','readwrite');
-
-  Array.from(event.target.files).forEach(file => {
-    if (file.type.startsWith('image/')) {
-      tx.objectStore('photos').add({
-        image:file,
-        caption:''
-      });
-    }
-  });
-
-  tx.oncomplete = showPhotos;
-  event.target.value = '';
-});
-
-// Final question
-function showHeart() {
-  document.getElementById('result').style.display = 'block';
-  document.getElementById('firstChoices').style.display = 'none';
-  document.getElementById('result').scrollIntoView({
-    behavior:'smooth',
-    block:'center'
-  });
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
 }
-
-function showSecondQuestion() {
-  document.getElementById('secondModal').style.display = 'flex';
+header {
+  background:var(--wine);
+  color:#fff5e9;
+  text-align:center;
+  padding:75px 20px 65px;
+  border-bottom:4px solid var(--gold);
 }
-
-function closeModal() {
-  document.getElementById('secondModal').style.display = 'none';
+.eyebrow {
+  color:#d7b98d;
+  letter-spacing:5px;
+  font-size:10px;
+  text-transform:uppercase;
 }
-
-function showFinalNo() {
-  document.getElementById('finalModal').style.display = 'flex';
+h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(40px,8vw,76px);
+  margin:22px 0 10px;
 }
-
-function closeFinalModal() {
-  document.getElementById('finalModal').style.display = 'none';
+.subtitle {
+  font-family:'Great Vibes',cursive;
+  color:#e5cba7;
+  font-size:34px;
 }
-</script>
+main {
+  max-width:1250px;
+  margin:55px auto;
+  padding:0 22px;
+}
+.intro {
+  text-align:center;
+  margin-bottom:45px;
+}
+.intro h2 {
+  color:var(--wine);
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:400;
+}
+.intro p {
+  color:#806f70;
+  font-size:13px;
+  letter-spacing:1px;
+}
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:28px;
+  align-items:start;
+}
+.paper,.gallery {
+  background:#fffdf9;
+  border:1px solid #e6d9c9;
+  padding:30px;
+  box-shadow:0 12px 40px #4b29300d;
+}
+.section-label {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:10px;
+  margin-bottom:20px;
+}
+#journal {
+  min-height:750px;
+  outline:none;
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+  color:#43343a;
+}
+#journal:empty:before {
+  content:"Begin writing here... Take your time. These pages are yours.";
+  color:#b8a9a5;
+  font-style:italic;
+}
+.status {
+  border-top:1px solid #eee4d9;
+  padding-top:15px;
+  margin-top:25px;
+  font-size:11px;
+  color:#9b8985;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+button,.upload {
+  cursor:pointer;
+  border:1px solid var(--gold);
+  color:var(--wine);
+  background:transparent;
+  padding:13px 16px;
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.25s;
+}
+button:hover,.upload:hover {
+  background:var(--wine);
+  color:white;
+}
+.tools {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.gallery {
+  position:sticky;
+  top:20px;
+}
+.gallery h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  color:var(--wine);
+}
+.photo-list {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.photo-card img {
+  width:100%;
+  display:block;
+  object-fit:cover;
+  max-height:260px;
+  border:5px solid white;
+  box-shadow:0 3px 12px #00000012;
+}
+.photo-card input {
+  width:100%;
+  border:0;
+  border-bottom:1px solid #e8d9ca;
+  padding:10px 3px;
+  background:transparent;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;
+  outline:none;
+}
+.upload {
+  display:block;
+  margin-top:20px;
+  text-align:center;
+}
+.upload input {display:none}
+.remove {
+  border:0;
+  padding:7px;
+  font-size:10px;
+}
+.final-section {
+  max-width:850px;
+  margin:100px auto 50px;
+  padding:65px 25px;
+  text-align:center;
+  background:var(--wine);
+  color:#fff5e9;
+  border:1px solid var(--gold);
+  box-shadow:0 15px 45px #481d2c20;
+}
+.final-section h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,6vw,48px);
+  font-weight:400;
+  margin:22px 0;
+}
+.final-section p {
+  color:#e4cdb7;
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+}
+.choices {
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:32px;
+}
+.choice {
+  min-width:115px;
+  color:#fff5e9;
+  border:1px solid var(--gold);
+  padding:15px 25px;
+  border-radius:3px;
+}
+.choice.yes {
+  background:var(--gold);
+  color:#321b25;
+}
+#result {
+  display:none;
+  padding:30px 10px;
+  animation:appear 1s ease;
+}
+.big-heart {
+  font-size:80px;
+  display:inline-block;
+  animation:heartbeat 1.2s infinite;
+}
+#result h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+  color:#f1d5a8;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">A personal collection of thoughts</div>
+  <h1>A Little More Understanding</h1>
+  <div class="subtitle">A story still being written...</div>
+</header>
+<main>
+  <div class="intro">
+    <div class="eyebrow">Volume No. 01 · A personal journal</div>
+    <h2>Dear Adi,</h2>
+    <p>A little space for everything I have been meaning to say.</p>
+  </div>
+  <div class="layout">
+    <section class="paper">
+      <div class="section-label">The pages of my heart</div>
+      <div id="journal" contenteditable="true" spellcheck="true"></div>
+      <div class="status">
+        <span id="saveStatus">Your writing saves automatically.</span>
+        <span id="wordCount">0 words</span>
+      </div>
+      <div class="tools">
+        <button onclick="downloadWriting()">DOWNLOAD MY WRITING</button>
+        <button onclick="clearWriting()">CLEAR PAGE</button>
+      </div>
+    </section>
+    <aside class="gallery">
+      <div class="section-label">Little moments</div>
+      <h2>Our photographs</h2>
+      <div id="photoList" class="photo-list"></div>
+      <label class="upload">
+        + ADD A PHOTOGRAPH
+        <input type="file" id="photoInput" accept="image/*" multiple><section class="final-section">
+    <div class="eyebrow">Before you leave...</div>
+    <h2>Do you want to forgive Anisha?</h2>
+    <p>One little question, from the bottom of her heart.</p>
 
-</body>
-</html>
+    <div class="choices" id="firstChoices">
+      <button class="choice yes" onclick="showHeart()">YES ❤️</button>
+      <button class="choice" onclick="showSecondQuestion()">NO</button>
+    </div>
+
+    <div id="result">
+      <div class="big-heart">❤️</div>
+      <h2>Thank you, Adi!</h2>
+      <p>Whatever happens next, I hope we can understand each other a little better.</p>
+      <div style="font-size:25px">♡</div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="secondModal">
+  <div class="modal-box">
+    <div style="font-size:35px">🥺</div>
+    <h2>Are you sure?</h2>
+    <p>Please forgive her 🥺</p>
+    <div class="choices">
+      <button class="choice yes" onclick="showHeart();closeModal()">YES ❤️</button>
+      <button class="choice" onclick="closeModal();showFinalNo()">NO</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="finalModal">
+  <div class="modal-box">
+    <div style="font-size:35px">🤍</div>
+    <h2>Thank you for being honest.</h2>
+    <p>Your feelings matter too.</p>
+    <button class="choice" onclick="closeFinalModal()">CLOSE</button>
+  </div>
+</div>
+
+<footer>Some things deserve a little more understanding.</footer>
+
+<style>
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#180d12cc;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-box {
+  background:var(--cream);
+  color:var(--wine);
+  border:2px solid var(--gold);
+  padding:40px 25px;
+  text-align:center;
+  width:min(440px,100%);
+  box-shadow:0 20px 80px #0005;
+}
+.modal-box h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;
+  font-weight:400;
+}
+.modal-box p {
+  font-family:'Great Vibes',cursive;
+  font-size:30px;
+}
+.modal-box .choice {color:var(--wine)}
+.modal-box .choice.yes {color:#321b25}
+footer {
+  text-align:center;
+  padding:45px 15px;
+  color:#8c7474;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+}
+@keyframes heartbeat {
+  0%,100% {transform:scale(1)}
+  25% {transform:scale(1.18)}
+  45% {transform:scale(1)}
+  65% {transform:scale(1.12)}
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media(max-width:800px) {
+  .layout {grid-template-columns:1fr}
+  .gallery {position:static}
+  main {padding:0 14px}
+  .paper,.gallery {padding:22px}
+  #journal {min-height:550px}
+}
+</style><section class="final-section">
+    <div class="eyebrow">Before you leave...</div>
+    <h2>Do you want to forgive Anisha?</h2>
+    <p>One little question, from the bottom of her heart.</p>
+
+    <div class="choices" id="firstChoices">
+      <button class="choice yes" onclick="showHeart()">YES ❤️</button>
+      <button class="choice" onclick="showSecondQuestion()">NO</button>
+    </div>
+
+    <div id="result">
+      <div class="big-heart">❤️</div>
+      <h2>Thank you, Adi!</h2>
+      <p>Whatever happens next, I hope we can understand each other a little better.</p>
+      <div style="font-size:25px">♡</div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="secondModal">
+  <div class="modal-box">
+    <div style="font-size:35px">🥺</div>
+    <h2>Are you sure?</h2>
+    <p>Please forgive her 🥺</p>
+    <div class="choices">
+      <button class="choice yes" onclick="showHeart();closeModal()">YES ❤️</button>
+      <button class="choice" onclick="closeModal();showFinalNo()">NO</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="finalModal">
+  <div class="modal-box">
+    <div style="font-size:35px">🤍</div>
+    <h2>Thank you for being honest.</h2>
+    <p>Your feelings matter too.</p>
+    <button class="choice" onclick="closeFinalModal()">CLOSE</button>
+  </div>
+</div>
+
+<footer>Some things deserve a little more understanding.</footer>
+
+<style>
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#180d12cc;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-box {
+  background:var(--cream);
+  color:var(--wine);
+  border:2px solid var(--gold);
+  padding:40px 25px;
+  text-align:center;
+  width:min(440px,100%);
+  box-shadow:0 20px 80px #0005;
+}
+.modal-box h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;
+  font-weight:400;
+}
+.modal-box p {
+  font-family:'Great Vibes',cursive;
+  font-size:30px;
+}
+.modal-box .choice {color:var(--wine)}
+.modal-box .choice.yes {color:#321b25}
+footer {
+  text-align:center;
+  padding:45px 15px;
+  color:#8c7474;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+}
+@keyframes heartbeat {
+  0%,100% {transform:scale(1)}
+  25% {transform:scale(1.18)}
+  45% {transform:scale(1)}
+  65% {transform:scale(1.12)}
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media(max-width:800px) {
+  .layout {grid-template-columns:1fr}
+  .gallery {position:static}
+  main {padding:0 14px}
+  .paper,.gallery {padding:22px}
+  #journal {min-height:550px}
+}
+</style>
+      </label>
+      <p style="font-size:11px;color:#9b8985;line-height:1.8">
+        Add photographs and give each one a little caption.
+      </p>
+    </aside>
+  </div>
