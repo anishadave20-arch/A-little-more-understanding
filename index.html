@@ -1,460 +1,503 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Little More Understanding</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Love Times ❤️</title>
+
 <style>
-:root {
-  --wine:#481d2c;
-  --gold:#b08a55;
-  --cream:#f8f2e9;
-  --ink:#33252a;
+* {
+  box-sizing: border-box;
 }
-* {box-sizing:border-box}
+
 body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:'DM Sans',sans-serif;
+  margin: 0;
+  padding: 15px;
+  background: #eee4d3;
+  color: #39251f;
+  font-family: Georgia, serif;
+  line-height: 1.85;
 }
-header {
-  background:var(--wine);
-  color:#fff5e9;
-  text-align:center;
-  padding:75px 20px 65px;
-  border-bottom:4px solid var(--gold);
+
+.newspaper {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+  background: #fffaf0;
+  border: 5px double #71332e;
+  box-shadow: 0 5px 25px #76604b33;
 }
-.eyebrow {
-  color:#d7b98d;
-  letter-spacing:5px;
-  font-size:10px;
-  text-transform:uppercase;
+
+.topline {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  border-bottom: 1px solid #71332e;
+  padding-bottom: 12px;
 }
-h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-weight:400;
-  font-size:clamp(40px,8vw,76px);
-  margin:22px 0 10px;
+
+.masthead {
+  text-align: center;
+  font-size: clamp(38px, 8vw, 58px);
+  color: #742e32;
+  margin: 15px 0 0;
+  line-height: 1.2;
 }
+
 .subtitle {
-  font-family:'Great Vibes',cursive;
-  color:#e5cba7;
-  font-size:34px;
+  text-align: center;
+  font-style: italic;
+  margin: 5px 0 15px;
 }
-main {
-  max-width:1250px;
-  margin:55px auto;
-  padding:0 22px;
+
+.rule {
+  border: none;
+  border-top: 3px double #742e32;
+  margin: 20px 0;
 }
-.intro {
-  text-align:center;
-  margin-bottom:45px;
+
+.kicker {
+  text-align: center;
+  color: #986b45;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
 }
-.intro h2 {
-  color:var(--wine);
-  font-family:'Cormorant Garamond',serif;
-  font-size:42px;
-  font-weight:400;
+
+.headline {
+  font-size: clamp(27px, 6vw, 40px);
+  text-align: center;
+  line-height: 1.3;
+  color: #71332e;
+  margin: 15px 0;
 }
-.intro p {
-  color:#806f70;
-  font-size:13px;
-  letter-spacing:1px;
+
+.section {
+  padding: 20px 5px;
+  border-bottom: 1px solid #c9b69c;
 }
-.layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 300px;
-  gap:28px;
-  align-items:start;
+
+.section h2 {
+  text-align: center;
+  color: #742e32;
+  margin: 15px 0;
 }
-.paper,.gallery {
-  background:#fffdf9;
-  border:1px solid #e6d9c9;
-  padding:30px;
-  box-shadow:0 12px 40px #4b29300d;
+
+.section p {
+  margin: 12px 0;
 }
-.section-label {
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:10px;
-  margin-bottom:20px;
+
+.center {
+  text-align: center;
 }
-#journal {
-  min-height:750px;
-  outline:none;
-  font-family:'Cormorant Garamond',serif;
-  font-size:23px;
-  line-height:1.9;
-  overflow-wrap:anywhere;
-  color:#43343a;
+
+.story {
+  background: #f6eddf;
+  border-left: 4px solid #873b3e;
+  padding: 20px;
 }
-#journal:empty:before {
-  content:"Begin writing here... Take your time. These pages are yours.";
-  color:#b8a9a5;
-  font-style:italic;
+
+.story p {
+  margin: 0 0 17px;
+  white-space: pre-wrap;
 }
-.status {
-  border-top:1px solid #eee4d9;
-  padding-top:15px;
-  margin-top:25px;
-  font-size:11px;
-  color:#9b8985;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
+
+.story h3 {
+  color: #873b3e;
+  margin: 25px 0 12px;
 }
-button,.upload {
-  cursor:pointer;
-  border:1px solid var(--gold);
-  color:var(--wine);
-  background:transparent;
-  padding:13px 16px;
-  font-family:'DM Sans',sans-serif;
-  font-size:11px;
-  letter-spacing:1px;
-  transition:.25s;
+
+.number {
+  color: #873b3e;
+  font-weight: bold;
+  margin-top: 20px;
 }
-button:hover,.upload:hover {
-  background:var(--wine);
-  color:white;
+
+.quote {
+  text-align: center;
+  font-style: italic;
+  font-size: 20px;
+  color: #873b3e;
+  padding: 20px 5px;
 }
-.tools {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:20px;
+
+.promise {
+  background: #f2e5d5;
+  padding: 18px;
+  text-align: center;
 }
-.gallery {
-  position:sticky;
-  top:20px;
+
+button {
+  border: none;
+  padding: 14px 30px;
+  margin: 8px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  cursor: pointer;
+  border-radius: 5px;
 }
-.gallery h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-weight:400;
-  color:var(--wine);
+
+.yes {
+  background: #78383b;
+  color: white;
 }
-.photo-list {
-  display:flex;
-  flex-direction:column;
-  gap:20px;
+
+.no {
+  background: #e5d6c2;
+  color: #39251f;
 }
-.photo-card img {
-  width:100%;
-  display:block;
-  object-fit:cover;
-  max-height:260px;
-  border:5px solid white;
-  box-shadow:0 3px 12px #00000012;
+
+button:hover {
+  opacity: .85;
 }
-.photo-card input {
-  width:100%;
-  border:0;
-  border-bottom:1px solid #e8d9ca;
-  padding:10px 3px;
-  background:transparent;
-  font-family:'Cormorant Garamond',serif;
-  font-size:17px;
-  outline:none;
+
+#answer {
+  display: none;
+  text-align: center;
+  padding: 25px 10px;
+  color: #78383b;
+  font-size: 19px;
+  line-height: 1.8;
 }
-.upload {
-  display:block;
-  margin-top:20px;
-  text-align:center;
+
+.heart {
+  position: fixed;
+  bottom: -50px;
+  font-size: 30px;
+  animation: floatUp 3s ease-in forwards;
+  pointer-events: none;
+  z-index: 999;
 }
-.upload input {display:none}
-.remove {
-  border:0;
-  padding:7px;
-  font-size:10px;
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
-.final-section {
-  max-width:850px;
-  margin:100px auto 50px;
-  padding:65px 25px;
-  text-align:center;
-  background:var(--wine);
-  color:#fff5e9;
-  border:1px solid var(--gold);
-  box-shadow:0 15px 45px #481d2c20;
+
+.footer {
+  text-align: center;
+  padding: 25px 5px 10px;
+  font-style: italic;
 }
-.final-section h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(30px,6vw,48px);
-  font-weight:400;
-  margin:22px 0;
-}
-.final-section p {
-  color:#e4cdb7;
-  font-family:'Cormorant Garamond',serif;
-  font-size:21px;
-}
-.choices {
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  flex-wrap:wrap;
-  margin-top:32px;
-}
-.choice {
-  min-width:115px;
-  color:#fff5e9;
-  border:1px solid var(--gold);
-  padding:15px 25px;
-  border-radius:3px;
-}
-.choice.yes {
-  background:var(--gold);
-  color:#321b25;
-}
-#result {
-  display:none;
-  padding:30px 10px;
-  animation:appear 1s ease;
-}
-.big-heart {
-  font-size:80px;
-  display:inline-block;
-  animation:heartbeat 1.2s infinite;
-}
-#result h2 {
-  font-family:'Great Vibes',cursive;
-  font-size:48px;
-  color:#f1d5a8;
+
+@media(max-width:480px) {
+  body { padding: 6px; }
+  .newspaper { padding: 15px; }
+  .story { padding: 14px; }
 }
 </style>
 </head>
+
 <body>
-<header>
-  <div class="eyebrow">A personal collection of thoughts</div>
-  <h1>A Little More Understanding</h1>
-  <div class="subtitle">A story still being written...</div>
-</header>
-<main>
-  <div class="intro">
-    <div class="eyebrow">Volume No. 01 · A personal journal</div>
-    <h2>Dear Adi,</h2>
-    <p>A little space for everything I have been meaning to say.</p>
-  </div>
-  <div class="layout">
-    <section class="paper">
-      <div class="section-label">The pages of my heart</div>
-      <div id="journal" contenteditable="true" spellcheck="true"></div>
-      <div class="status">
-        <span id="saveStatus">Your writing saves automatically.</span>
-        <span id="wordCount">0 words</span>
-      </div>
-      <div class="tools">
-        <button onclick="downloadWriting()">DOWNLOAD MY WRITING</button>
-        <button onclick="clearWriting()">CLEAR PAGE</button>
-      </div>
-    </section>
-    <aside class="gallery">
-      <div class="section-label">Little moments</div>
-      <h2>Our photographs</h2>
-      <div id="photoList" class="photo-list"></div>
-      <label class="upload">
-        + ADD A PHOTOGRAPH
-        <input type="file" id="photoInput" accept="image/*" multiple><section class="final-section">
-    <div class="eyebrow">Before you leave...</div>
-    <h2>Do you want to forgive Anisha?</h2>
-    <p>One little question, from the bottom of her heart.</p>
 
-    <div class="choices" id="firstChoices">
-      <button class="choice yes" onclick="showHeart()">YES ❤️</button>
-      <button class="choice" onclick="showSecondQuestion()">NO</button>
-    </div>
+<div class="newspaper">
 
-    <div id="result">
-      <div class="big-heart">❤️</div>
-      <h2>Thank you, Adi!</h2>
-      <p>Whatever happens next, I hope we can understand each other a little better.</p>
-      <div style="font-size:25px">♡</div>
-    </div>
-  </section>
-</main>
-
-<div class="modal" id="secondModal">
-  <div class="modal-box">
-    <div style="font-size:35px">🥺</div>
-    <h2>Are you sure?</h2>
-    <p>Please forgive her 🥺</p>
-    <div class="choices">
-      <button class="choice yes" onclick="showHeart();closeModal()">YES ❤️</button>
-      <button class="choice" onclick="closeModal();showFinalNo()">NO</button>
-    </div>
-  </div>
+<div class="topline">
+SPECIAL EDITION • 26 DECEMBER 2026 • ONLY FOR ONE READER
 </div>
 
-<div class="modal" id="finalModal">
-  <div class="modal-box">
-    <div style="font-size:35px">🤍</div>
-    <h2>Thank you for being honest.</h2>
-    <p>Your feelings matter too.</p>
-    <button class="choice" onclick="closeFinalModal()">CLOSE</button>
-  </div>
+<h1 class="masthead">THE LOVE TIMES</h1>
+<p class="subtitle">A Little More Understanding ❤️</p>
+
+<hr class="rule">
+
+<div class="section center">
+<p class="kicker">EXCLUSIVE EDITION</p>
+<h2>For Aditya, with love, honesty and a promise to do better.</h2>
+<p>Some stories deserve another chapter.</p>
 </div>
 
-<footer>Some things deserve a little more understanding.</footer>
-
-<style>
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#180d12cc;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.modal-box {
-  background:var(--cream);
-  color:var(--wine);
-  border:2px solid var(--gold);
-  padding:40px 25px;
-  text-align:center;
-  width:min(440px,100%);
-  box-shadow:0 20px 80px #0005;
-}
-.modal-box h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:35px;
-  font-weight:400;
-}
-.modal-box p {
-  font-family:'Great Vibes',cursive;
-  font-size:30px;
-}
-.modal-box .choice {color:var(--wine)}
-.modal-box .choice.yes {color:#321b25}
-footer {
-  text-align:center;
-  padding:45px 15px;
-  color:#8c7474;
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
-}
-@keyframes heartbeat {
-  0%,100% {transform:scale(1)}
-  25% {transform:scale(1.18)}
-  45% {transform:scale(1)}
-  65% {transform:scale(1.12)}
-}
-@keyframes appear {
-  from {opacity:0;transform:translateY(15px)}
-  to {opacity:1;transform:translateY(0)}
-}
-@media(max-width:800px) {
-  .layout {grid-template-columns:1fr}
-  .gallery {position:static}
-  main {padding:0 14px}
-  .paper,.gallery {padding:22px}
-  #journal {min-height:550px}
-}
-</style><section class="final-section">
-    <div class="eyebrow">Before you leave...</div>
-    <h2>Do you want to forgive Anisha?</h2>
-    <p>One little question, from the bottom of her heart.</p>
-
-    <div class="choices" id="firstChoices">
-      <button class="choice yes" onclick="showHeart()">YES ❤️</button>
-      <button class="choice" onclick="showSecondQuestion()">NO</button>
-    </div>
-
-    <div id="result">
-      <div class="big-heart">❤️</div>
-      <h2>Thank you, Adi!</h2>
-      <p>Whatever happens next, I hope we can understand each other a little better.</p>
-      <div style="font-size:25px">♡</div>
-    </div>
-  </section>
-</main>
-
-<div class="modal" id="secondModal">
-  <div class="modal-box">
-    <div style="font-size:35px">🥺</div>
-    <h2>Are you sure?</h2>
-    <p>Please forgive her 🥺</p>
-    <div class="choices">
-      <button class="choice yes" onclick="showHeart();closeModal()">YES ❤️</button>
-      <button class="choice" onclick="closeModal();showFinalNo()">NO</button>
-    </div>
-  </div>
+<div class="section">
+<p class="kicker">BREAKING NEWS</p>
+<h1 class="headline">A Girl Has Something Important to Say...</h1>
+<p class="center">
+Today's special edition brings a message from Anisha.
+No headlines, no excuses, just honesty.
+</p>
 </div>
 
-<div class="modal" id="finalModal">
-  <div class="modal-box">
-    <div style="font-size:35px">🤍</div>
-    <h2>Thank you for being honest.</h2>
-    <p>Your feelings matter too.</p>
-    <button class="choice" onclick="closeFinalModal()">CLOSE</button>
-  </div>
+<div class="section">
+<p class="kicker">THE MAIN STORY</p>
+<h2>A Letter From Anisha</h2>
+
+<div class="story">
+
+<p>Hello, Aditya ❤️</p>
+
+<p>Today is 26.12.2026. Exactly last year, you called me to find a rishta for your cousin brother. Do you remember that?</p>
+
+<p>And look at us now. Our relationship is at a very miserable place right now.</p>
+
+<p>I failed to build it again when I had the chance to do so. Well, technically, I have the last 5 days left, and I will try my best to save it as far as possible.</p>
+
+<p>Aditya, we are in a long-distance relationship, which is very difficult to continue. We are not physically present with each other, which makes a huge difference. Still, I feel a very strong connection with you.</p>
+
+<p>We haven't met each other yet in this whole 1 year of continuously talking and 11 months of dating.</p>
+
+<p>Even if it's online, we shared laughs, love, anger, care and fantasies online with each other these months.</p>
+
+<p>You liked the Anisha I was in the starting of the first 4 months. I am still her. Just bad thoughts came over that one.</p>
+
+<p>Every phase is happening. Some are difficult to deal with too.</p>
+
+<p>The last few months were a rollercoaster for me. The Anisha you met was a carefree one, a happy one. This Anisha is not happy that all this is happening.</p>
+
+<p>Well, I know I repeatedly promise you that I will not be angry or cry for small things.</p>
+
+<p>You gave me 1000s of chances, and yet I failed in all of that. I know.</p>
+
+<p>You are a patient and caring person. Last night you were with me till 4 AM when I passed out. It shows you care about me and love me too.</p>
+
+<p>So this is why, for the sake of love, I am writing this last appeal for forgiveness from my side. I recognised some behaviour patterns in me, and I will implement changes practically.</p>
+
+<p>This year and last year were very harsh on me. I swear to God they were. You are the only good thing that happened this year for me. You came into my life, the hope of happiness. I never mentioned this to you earlier.</p>
+
+<p>The things you have told me or made me imagine were priceless and magical.</p>
+
+<p>Imagination priceless. ❤️</p>
+
+<p>I really enjoyed our time together. You were always there for me in the bad times and in the good ones.</p>
+
+<hr class="rule">
+
+<h3>Things I realised about myself</h3>
+
+<p><b>1. Insecurity</b></p>
+
+<p>Insecurity about my own self. Tbh, I haven't achieved anything in the last 3 years, not a single thing. I don't want to hear things harshly from my close ones.</p>
+
+<p><b>2. Trying to control everything</b></p>
+
+<p>I try to control everything. Not only in this relationship, even when I study or do anything else, I try to control the result, which is in no way possible in this real world.</p>
+
+<p>I need to understand that I have to give my level best and keep the rest in God's hands.</p>
+
+<p><b>3. Understanding</b></p>
+
+<p>Yes, I do agree I am selfish, which makes me less understanding. I tried so hard to protect myself that I forgot to trust and understand the other person's needs as well.</p>
+
+<p><b>4. Dependency</b></p>
+
+<p>Well, I am ashamed to admit that I became emotionally dependent on you fully. I made you my whole life eventually.</p>
+
+<p>For the last few months, it's only you and study. You are not talking to me or a slight change in your lovely behaviour makes me mad.</p>
+
+<p>Earlier, I used that time to go to Pilates, so at that time I had something other than you and studying. So that is also the point. This is not healthy.</p>
+
+<p><b>5. Jealousy</b></p>
+
+<p>Another point I hate to admit is that I was also being jealous in this relationship, which also causes my impulsive behaviour.</p>
+
+<p>To be honest, I fought with you when you went to the waterfall because you had gone with girls. You were too far from me, and all those things that you were doing there, I also wanted to be a part of it. So that is the thing as well.</p>
+
+<hr class="rule">
+
+<h3>Confessions which I haven't told you before</h3>
+
+<p><b>1.</b></p>
+
+<p>When you were not there last December, I almost decided that I would prepare for banking and just zindagi kat lungi jaise taise. But when you came into my life and I had a little hope that life is worth living, I shifted it to CA again.</p>
+
+<p><b>2.</b></p>
+
+<p>You helped me cope with my fear. Before you, I was so scared to move out of my house and live alone. I could not even think of it.</p>
+
+<p>But now I have seen you through half your journey of Mumbai and hostel life, which made me realise it is not that scary. Through you, I have coped with that.</p>
+
+<p><b>3.</b></p>
+
+<p>You gave me strength. Kabhi kabhi mai sochti hu ki bahar jana pada ya yeh nahi hoga toh kaise karungi, toh yeh khayal aata hai, Aditya se karwa lungi, usse puch lungi.</p>
+
+<p><b>4.</b></p>
+
+<p>I never wanted to share this, but I had really liked you when I saw you at that wedding.</p>
+
+<p>I noticed you and stalked you afterwards. And I still remember when you uploaded your Banaras wali photo, jo abhi Truecaller pe bhi hai. Woh photo dekh ke I literally said ki humhara kuch ho jayega.</p>
+
+<p>And I shared that photo with Aastha also, saying this. You can confirm it as well if you want.</p>
+
+<p><b>5.</b></p>
+
+<p>Yes, I agree that sometimes I made you do things to satisfy my control over you, like when you disagreed with me and I got upset about it.</p>
+
+<p><b>6.</b></p>
+
+<p>I got jealous of you sometimes because you are better than me at things which I want to be better at, for example, decision-making, quick learning and multitasking.</p>
+
+<p>Sometimes I think I wish I could do these things as effortlessly as you do. It's not that I don't want you to be good at them; I just wish I could become better at them too. Maybe I didn't know how to express that feeling properly.</p>
+
+<p>I admire these qualities in you, and instead of comparing myself with you, I want to learn from you and develop those qualities in myself too.</p>
+
+<hr class="rule">
+
+<h3>What I plan to change</h3>
+
+<p>I know I destroyed your peace of mind. But if you give me another last and final chance, I will improve. Really. I will not just say ki mai abse gussa nahi karungi, roungi nahi. Let me tell you what I planned to do in similar situations.</p>
+
+<p><b>1.</b></p>
+
+<p>Jab bhi mujhe lagega ki meri self-insecurity hurt hui hai, kuch bura laga tumhari baaton se, I will not yell at you, which I used to do.</p>
+
+<p>I will confront it softly, and I will keep reminding myself that I am a worthy person and he doesn't mean that, and he'll never think of me like that. Jo ki aisa hai bhi, par us samay pe bahut zyada sochti hu. But I will not from this time onwards. Aur kabhi bhi apne aap ko kam nahi samjhungi.</p>
+
+<p><b>2.</b></p>
+
+<p>Jab bhi tum koi aisi situation mein hoge jahan response nahi kar paa rahe, baat nahi kar paa rahe ya mujhe solution nahi de paa rahe, I will understand ki woh busy hoga. Jab bhi samay milega karega.</p>
+
+<p>Aur remind bhi karana pad gaya toh iska matlab yeh nahi hai ki woh value nahi karta. Itne saare kaam mein bhool gaya hoga, par jaan bujh ke aisa nahi karega.</p>
+
+<p>I will understand your situation rather than blaming you.</p>
+
+<p><b>3.</b></p>
+
+<p>Mai patience rakhungi. Agar mujhe tumse baat karne ka mann karega aur kisi wajah se baat nahi ho paayi, toh message mein sab likh dungi jo jo bolna hai.</p>
+
+<p>Par please, jaise hi tumhe dikhe message, ASAP reply ya call karna jab bhi apne kaam se free ho.</p>
+
+<p><b>4.</b></p>
+
+<p>Maine yeh bahut galat cheez ki hai, woh hai compensation maangne ki.</p>
+
+<p>I promise you I will never ever ask you to compensate if you make a mistake and apologise and never do that again wholeheartedly. I will get over it and never mention it.</p>
+
+<p>And vice versa 🤭</p>
+
+<p><b>5.</b></p>
+
+<p>I will never let my bad mental health harm yours.</p>
+
+<p>Meri yeh kharab halat mere bad decisions se hai, toh mai ise theek mai hi karungi aur iski wajah se frustration tum par nahi nikalungi. Bas tumhari help maangungi aur suggestions.</p>
+
+<hr class="rule">
+
+<h3>Things I want from you</h3>
+
+<p><b>1. Honesty</b></p>
+<p>Even the hard truth. It builds trust.</p>
+
+<p><b>2. Acknowledge</b></p>
+<p>One text a day when you're busy is enough for me.</p>
+
+<p><b>3. Understanding</b></p>
+<p>Please try to understand my mental health and situation first before responding.</p>
+
+<p><b>4. Care</b></p>
+<p>I genuinely need you to care.</p>
+
+<p><b>5. Acceptance</b></p>
+<p>Accept me as I am. Sirf gusse ke liye nahi, overall. I know mere andar bahut flaws hai, like health-wise, career-wise.</p>
+
+<hr class="rule">
+
+<h3>One last thing ❤️</h3>
+
+<p>Aditya, I don't know tum kya decision loge humhare liye. Mai tumhe is baar force nahi karungi. It's all up to you.</p>
+
+<p>But mai tumhe yehi bolna chahti hu ki Anisha with whom you fell in love is still alive in me, just hidden somewhere.</p>
+
+<p>I am a fun, happy and understanding person, par kahin kho gayi hu. Wapis laane ki puri koshish karungi aur lekar aaungi hi pakka usko.</p>
+
+<p>Aur yeh career hustle aur confusion 3–4 mahine hi chalega. Iske baad mai ek cheez mein lock in ho jaungi, toh thodi uncertainty aur stress kam hoga. Aur phir Pilates bhi jaungi.</p>
+
+<p>Par sab kuch achha raha toh, I hope ho CA ya phir achhe college mein admission, toh bahar chali jaungi, toh mental health bhi theek hone lagegi dheere dheere. Aur ghar par hi rahi toh gym jaungi, aur ek hi cheez pe focus rahega toh stress kam hoga.</p>
+
+<p>Toh mera kehne ka matlab yeh hai ki in sab temporary mushkilon ki wajah se maine apna sabse bada asset khone ki kagar par hu mai.</p>
+
+<p>Jo ki mai kabhi nahi chahti.</p>
+
+<p>I really, really love you, and I know you do too.</p>
+
+<p>Tum mere liye perfect ho har tarike se, and you have shown me genuine care and love.</p>
+
+<p>Maine last few months bahut pareshan kiya, still tum raat ke 4–4 baje tak rukte ho jab tak mai theek na feel karu. Mere se jude logon ki help karte ho aur meri help karne ke liye bhi poora try karte ho.</p>
+
+<p>And I genuinely thank you for that — teaching me life is worth living, handling things alone and being happy even if you have 1000s of reasons not to.</p>
+
+<p>And I am sorry for destroying your peace of mind and making you suffer for my bad mental health with me.</p>
+
+<p>You have always shown me patience and care. And you are my comfort zone.</p>
+
+<p>And I want to be your peace as well.</p>
+
+<p><b>Let me win you again. ❤️</b></p>
+
+</div>
 </div>
 
-<footer>Some things deserve a little more understanding.</footer>
+<div class="section">
+<p class="kicker">THE FINAL EDITION</p>
 
-<style>
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#180d12cc;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+<h1 class="headline">Adi, One Last Question...</h1>
+
+<p class="center">
+After reading everything, there's just one question left.
+</p>
+
+<h2>Do you want to forgive Anisha? ❤️</h2>
+
+<div class="center">
+<button class="yes" onclick="sayYes()">YES ❤️</button>
+<button class="no" onclick="sayNo()">NO</button>
+</div>
+
+<div id="answer"></div>
+</div>
+
+<div class="footer">
+Made with love, honesty and hope.<br>
+— Anisha ❤️
+<hr class="rule">
+THE END... OR MAYBE A NEW BEGINNING?
+</div>
+
+</div>
+
+<script>
+function sayYes() {
+  const answer = document.getElementById("answer");
+  answer.style.display = "block";
+
+  answer.innerHTML =
+    "❤️ You just made this girl very happy. ❤️" +
+    "<br><br>Thank you for giving us another chance, Adi." +
+    "<br>Here's to a better chapter. One day at a time. 💗";
+
+  for (let i = 0; i < 45; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["❤️","💗","💕","💖","💘"][
+        Math.floor(Math.random() * 5)
+      ];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration =
+        (2 + Math.random() * 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4500);
+    }, i * 100);
+  }
 }
-.modal-box {
-  background:var(--cream);
-  color:var(--wine);
-  border:2px solid var(--gold);
-  padding:40px 25px;
-  text-align:center;
-  width:min(440px,100%);
-  box-shadow:0 20px 80px #0005;
+
+function sayNo() {
+  const answer = document.getElementById("answer");
+  answer.style.display = "block";
+
+  answer.innerHTML =
+    "She genuinely loves you, Adi. ❤️" +
+    "<br><br>Think again... ❤️" +
+    "<br><br>She has put her heart into every word here." +
+    "<br>Take your time. Your decision matters.";
 }
-.modal-box h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:35px;
-  font-weight:400;
-}
-.modal-box p {
-  font-family:'Great Vibes',cursive;
-  font-size:30px;
-}
-.modal-box .choice {color:var(--wine)}
-.modal-box .choice.yes {color:#321b25}
-footer {
-  text-align:center;
-  padding:45px 15px;
-  color:#8c7474;
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
-}
-@keyframes heartbeat {
-  0%,100% {transform:scale(1)}
-  25% {transform:scale(1.18)}
-  45% {transform:scale(1)}
-  65% {transform:scale(1.12)}
-}
-@keyframes appear {
-  from {opacity:0;transform:translateY(15px)}
-  to {opacity:1;transform:translateY(0)}
-}
-@media(max-width:800px) {
-  .layout {grid-template-columns:1fr}
-  .gallery {position:static}
-  main {padding:0 14px}
-  .paper,.gallery {padding:22px}
-  #journal {min-height:550px}
-}
-</style>
-      </label>
-      <p style="font-size:11px;color:#9b8985;line-height:1.8">
-        Add photographs and give each one a little caption.
-      </p>
-    </aside>
-  </div>
+</script>
+
+</body>
+</html>
